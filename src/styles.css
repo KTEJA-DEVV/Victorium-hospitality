@@ -67,3 +67,4 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-l)}.legal{border-t
  html:not(.js) nav ul{gap:14px;flex-wrap:wrap}html:not(.js) .bar{height:auto;padding:12px 0;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.brand-logo{height:56px;width:auto;max-width:180px;object-fit:contain;margin-bottom:12px}

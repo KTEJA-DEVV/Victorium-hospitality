@@ -156,7 +156,7 @@ pages.push({
 
 <section class="s alt" id="brands"><div class="wrap"><div class="head"><p class="eyebrow">Our brands</p><h2>Franchise brands under Victorium Hospitality</h2>
 <p>Choose the format that suits your market and experience. Each brand comes with Victorium's training, standards and ongoing support.</p></div>
-<div class="grid g3">${cfg.brands.map(b => `<article class="card">${brandImg(b)}<div class="body"><p class="eyebrow" style="margin-bottom:6px">${esc(b.type)}</p><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>
+<div class="grid g3">${cfg.brands.map(b => `<article class="card">${brandImg(b)}<div class="body">${b.logo ? `<img class="brand-logo" src="${esc(b.logo)}" alt="${esc(b.name)} logo" width="160" height="64" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<p class="eyebrow" style="margin-bottom:6px">${esc(b.type)}</p><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>
 <p><a href="${esc(b.url)}" target="_blank" rel="noopener">Visit ${esc(b.name)} website<span style="position:absolute;left:-9999px"> (opens in a new tab)</span> &#8599;</a></p>
 <a class="btn sm" style="margin-top:auto;align-self:flex-start" href="/contact/?service=Franchise%20Opportunity&amp;brand=${encodeURIComponent(b.name)}">Enquire about this franchise</a></div></article>`).join('')}</div></div></section>
 
