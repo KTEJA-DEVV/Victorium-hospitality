@@ -71,3 +71,11 @@ test('remote photos have a local fallback and every fallback file exists', async
       assert.equal((await get(m[1])).status, 200, m[1]);
   }
 });
+
+test('franchise page lists all brands with links and enquiry buttons', async () => {
+  const { text } = await get('/franchise/');
+  for (const [n, u] of [['M3 Mayukha Mughal Mandi', 'm3mayukhamandi.com'], ['Panther The Restro', 'panthertherestro.com'], ['Brewzeen', 'brewzeen.com']]) {
+    assert.ok(text.includes(n), n); assert.ok(text.includes(u), u);
+    assert.ok(text.includes(`brand=${encodeURIComponent(n)}`), n + ' enquiry');
+  }
+});

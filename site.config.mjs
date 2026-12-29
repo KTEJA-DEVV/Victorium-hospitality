@@ -29,6 +29,19 @@ export default {
     franchise: 'photo-1556761175-5973dc0f32e7',
     about: 'photo-1522071820081-009f0129c71c',
   },
+  // Franchise brands under Victorium Hospitality (shown on the Franchise page).
+  // `image` = Unsplash photo path (or a local path like '/images/m3.webp'). Edit descriptions freely.
+  brands: [
+    { name: 'M3 Mayukha Mughal Mandi', type: 'Mughlai & Mandi Restaurant', url: 'https://www.m3mayukhamandi.com/',
+      text: 'A restaurant brand serving Mughlai and mandi dishes, built for shared family dining.',
+      image: 'photo-1563379091339-03b21ab4a4f8' },
+    { name: 'Panther The Restro', type: 'Restaurant', url: 'https://panthertherestro.com/',
+      text: 'A restaurant brand designed around a strong identity, a dependable menu and consistent service.',
+      image: 'photo-1552566626-52f8b828add9' },
+    { name: 'Brewzeen', type: 'Café', url: 'https://brewzeen.com/',
+      text: 'A café brand for coffee, quick bites and everyday visits, with a compact, easy-to-run format.',
+      image: 'photo-1501339847302-ac426a4a7cbb' },
+  ],
   // Social-share image (must be JPG/PNG, 1200x630), e.g. '/images/og.jpg'. Empty = omitted.
   ogImage: '',
   responseTime: 'We reply within one business day.',

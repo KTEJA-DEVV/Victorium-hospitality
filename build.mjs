@@ -28,6 +28,10 @@ const img = (name, alt, w = 1200, h = 800, eager = false) => {
   const fb = id ? ` onerror="this.onerror=null;this.src='${local}'"` : ` onerror="this.remove()"`;
   return `<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer"${fb}>`;
 };
+const brandImg = (b) => {
+  const src = b.image.startsWith('/') ? b.image : q(b.image, 1200);
+  return `<div class="media"><img src="${src}" alt="${esc(b.name + ' ' + b.type.toLowerCase())}" width="1200" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/images/restaurant.${cfg.imageExt}'"></div>`;
+};
 const media = (name, alt) => `<div class="media">${img(name, alt)}</div>`;
 
 const services = [
@@ -103,7 +107,7 @@ const pages = [];
 pages.push({
   path: '/', title: 'Victorium Hospitality | Hospitality Staffing, Operations & Franchise',
   desc: 'Victorium Hospitality provides hospitality staffing, hotel and restaurant operations support, housekeeping and franchise opportunities. Send an inquiry online.',
-  ld: { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.name, url: cfg.url, email: cfg.email, logo: `${cfg.url}/favicon.svg` },
+  ld: { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.name, url: cfg.url, email: cfg.email, logo: `${cfg.url}/favicon.svg`, brand: cfg.brands.map(b => ({ '@type': 'Brand', name: b.name, url: b.url })) },
   body: `
 <section class="hero">${img('hero', 'Elegant hotel lobby with warm lighting', 1920, 1080, true)}
 <div class="wrap"><p class="eyebrow">Victorium Hospitality</p>
@@ -121,7 +125,7 @@ pages.push({
 <a class="btn dark" href="/about/">About Victorium</a></div>${media('approach', 'Hospitality team preparing a dining room')}</div></section>
 
 <section class="s"><div class="wrap split rev"><div><p class="eyebrow">Franchise</p><h2>Build your own hospitality business</h2>
-<p>The Victorium franchise model gives operators a defined brand, training and field support. If you want to own a business rather than start from scratch, start with a conversation.</p>
+<p>Victorium Hospitality franchises three brands: ${cfg.brands.map(b => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Each comes with a defined brand, training and field support. If you want to own a business rather than start from scratch, start with a conversation.</p>
 <a class="btn" href="/franchise/">See the franchise model</a></div>${media('franchise', 'Franchise owner welcoming guests')}</div></section>
 
 ${ctaBlock('Tell us what you need', 'Share a few details and we will come back with next steps and a quote.')}`
@@ -144,11 +148,17 @@ ${ctaBlock('Not sure which service fits?', 'Describe your situation in a few lin
 // ---------- FRANCHISE ----------
 pages.push({
   path: '/franchise/', title: 'Hospitality Franchise Opportunity | Victorium Hospitality',
-  desc: 'Explore the Victorium Hospitality franchise opportunity: brand standards, training and ongoing support. Send an inquiry to receive franchise information.',
+  desc: 'Franchise M3 Mayukha Mughal Mandi, Panther The Restro or Brewzeen café with Victorium Hospitality. Training, brand standards and ongoing support. Enquire online.',
   body: `
 <section class="hero">${img('franchise-hero', 'Hospitality franchise owner at a hotel front desk', 1920, 1080, true)}<div class="wrap"><p class="eyebrow">Franchise</p><h1>Own a hospitality business with proven support</h1>
 <p class="lead">Join the Victorium Hospitality network and operate under a clear brand, with training and guidance from day one.</p>
-<div class="actions"><a class="btn" href="/contact/?service=Franchise%20Opportunity">Request franchise information</a><a class="btn ghost" href="#how">How it works</a></div></div></section>
+<div class="actions"><a class="btn" href="/contact/?service=Franchise%20Opportunity">Request franchise information</a><a class="btn ghost" href="#brands">View our brands</a></div></div></section>
+
+<section class="s alt" id="brands"><div class="wrap"><div class="head"><p class="eyebrow">Our brands</p><h2>Franchise brands under Victorium Hospitality</h2>
+<p>Choose the format that suits your market and experience. Each brand comes with Victorium's training, standards and ongoing support.</p></div>
+<div class="grid g3">${cfg.brands.map(b => `<article class="card">${brandImg(b)}<div class="body"><p class="eyebrow" style="margin-bottom:6px">${esc(b.type)}</p><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>
+<p><a href="${esc(b.url)}" target="_blank" rel="noopener">Visit ${esc(b.name)} website<span style="position:absolute;left:-9999px"> (opens in a new tab)</span> &#8599;</a></p>
+<a class="btn sm" style="margin-top:auto;align-self:flex-start" href="/contact/?service=Franchise%20Opportunity&amp;brand=${encodeURIComponent(b.name)}">Enquire about this franchise</a></div></article>`).join('')}</div></div></section>
 
 <section class="s"><div class="wrap"><div class="head"><p class="eyebrow">The model</p><h2>What you get as a franchise partner</h2></div>
 <div class="grid g3">

@@ -4,6 +4,8 @@
   var f=document.getElementById('inquiry');if(!f)return;
   var q=new URLSearchParams(location.search).get('service'),s=f.elements['service'];
   if(q&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===q){s.selectedIndex=i}}}
+  var br=new URLSearchParams(location.search).get('brand'),m=f.elements['message'];
+  if(br&&m&&!m.value){m.value='I am interested in a '+br+' franchise. My location: '}
   var st=document.getElementById('status'),btn=f.querySelector('button[type=submit]');
   f.addEventListener('submit',function(e){
     e.preventDefault();
