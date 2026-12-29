@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" role="img" aria-label="Brewzeen CAFÉ">
 <rect width="360" height="128" rx="16" fill="#3b2417"/>
 <circle cx="64" cy="64" r="40" fill="none" stroke="#e0b47a" stroke-width="3"/>
-<text x="64" y="76" font-family="Georgia,"Times New Roman",serif" font-size="34" font-weight="700" fill="#e0b47a" text-anchor="middle">B</text>
-<text x="124" y="62" font-family="Georgia,"Times New Roman",serif" font-size="26" font-weight="700" fill="#f6eadb">Brewzeen</text>
-<text x="124" y="90" font-family="system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif" font-size="14" letter-spacing="3" fill="#e0b47a">CAFÉ</text>
+<text x="64" y="76" font-family="Georgia,'Times New Roman',serif" font-size="34" font-weight="700" fill="#e0b47a" text-anchor="middle">B</text>
+<text x="124" y="62" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#f6eadb">Brewzeen</text>
+<text x="124" y="90" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="14" letter-spacing="3" fill="#e0b47a">CAFÉ</text>
 </svg>

@@ -1,7 +1,7 @@
 // Interim text badges for franchise brands. NOT official logos.
 // Replace each file with the brand's official logo using the same file name.
 import fs from 'node:fs';
-const F = 'Georgia,"Times New Roman",serif', S = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+const F = "Georgia,'Times New Roman',serif", S = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 const badge = (bg, fg, accent, mono, line1, line2) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" role="img" aria-label="${line1} ${line2}">
 <rect width="360" height="128" rx="16" fill="${bg}"/>
 <circle cx="64" cy="64" r="40" fill="none" stroke="${accent}" stroke-width="3"/>
