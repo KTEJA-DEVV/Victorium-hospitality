@@ -12,7 +12,7 @@ npm start          # build + preview at http://localhost:3000
 1. **Email**: edit `site.config.mjs` -> `email` (currently `inquiries@example.com`). The form posts to FormSubmit, which emails that address. The first submission sends a one-time confirmation link to it; click it once. To use Formspree, Netlify Forms or your own API instead, set `formEndpointOverride`.
 2. **Domain**: set `url` in `site.config.mjs` (canonical URLs, sitemap, social tags).
 3. **Phone / address**: optional; filled values appear in the footer and Contact page automatically.
-4. **Images**: add files per `public/images/README.md`.
+4. **Images**: illustrations are included. To use real photos, follow `public/images/README.md`.
 5. **About copy**: replace the placeholder paragraph in `build.mjs` (marked `PLACEHOLDER COPY`) with the real story.
 6. Franchise page states no fees or numbers. Add them only once Victorium confirms them (and check franchise disclosure rules in your jurisdiction).
 

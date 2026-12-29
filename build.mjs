@@ -22,7 +22,7 @@ const nav = [['/', 'Home'], ['/services/', 'Services'], ['/franchise/', 'Franchi
 
 // Image slot: gradient fallback shows if the photo file is missing. Add files to public/images/.
 const img = (name, alt, w = 1200, h = 800, eager = false) =>
-  `<img src="/images/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`;
+  `<img src="/images/${name}.${cfg.imageExt}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`;
 const media = (name, alt) => `<div class="media">${img(name, alt)}</div>`;
 
 const services = [
@@ -59,7 +59,7 @@ const layout = ({ path: p, title, desc, body, ld }) => `<!doctype html>
 <link rel="canonical" href="${cfg.url}${p}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${cfg.name}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${cfg.url}${p}"><meta property="og:image" content="${cfg.url}/images/og.jpg">
+<meta property="og:url" content="${cfg.url}${p}">${cfg.ogImage ? `<meta property="og:image" content="${cfg.url}${cfg.ogImage}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1b2d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

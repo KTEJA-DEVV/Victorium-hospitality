@@ -33,11 +33,11 @@ test('every page: 200, one h1, title, description, canonical', async () => {
   }
 });
 
-test('all internal links and assets resolve (ignoring optional /images)', async () => {
+test('all internal links and assets resolve', async () => {
   const seen = new Set();
   for (const p of pages) {
     const { text } = await get(p);
-    for (const m of text.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) if (!m[1].startsWith('/images/')) seen.add(m[1]);
+    for (const m of text.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) seen.add(m[1]);
   }
   for (const u of seen) assert.equal((await get(u)).status, 200, u);
 });

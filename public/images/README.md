@@ -1,14 +1,17 @@
 # Images
 
-Drop optimized `.webp` files here using these exact names. Until a file exists, the slot shows a neutral gradient (no broken icons).
+The site ships with generated illustrations (`*.svg`, made by `node scripts/make-art.mjs`) so every slot is filled.
+To use real photos:
 
-| File | Used on | Size | Subject idea |
+1. Add compressed `.webp` files with the same base names (`hero.webp`, `staffing.webp`, ...).
+2. Set `imageExt: 'webp'` in `site.config.mjs`.
+3. Optional: add `og.jpg` (1200x630) and set `ogImage: '/images/og.jpg'`.
+
+| Name | Used on | Size | Subject idea |
 |---|---|---|---|
-| hero.webp | Home hero | 1920x1080 | Warm hotel lobby |
-| franchise-hero.webp | Franchise hero | 1920x1080 | Owner at a front desk |
-| staffing.webp, operations.webp, restaurant.webp, housekeeping.webp, franchise-service.webp | Service cards + Services page | 1200x800 | One per service |
-| approach.webp, franchise.webp, about.webp | Home / Franchise / About | 1200x900 | Team, dining room, meeting |
-| og.jpg | Social sharing preview | 1200x630 | Brand image |
+| hero | Home hero | 1920x1080 | Warm hotel lobby |
+| franchise-hero | Franchise hero | 1920x1080 | Owner at a front desk |
+| staffing, operations, restaurant, housekeeping, franchise-service | Service cards + Services page | 1200x800 | One per service |
+| approach, franchise, about | Home / Franchise / About | 1200x800 | Team, dining room, meeting |
 
-Guidelines: compress to ~80 KB (hero ~200 KB) with Squoosh or `cwebp -q 78`. Use licensed or owned photos only
-(Unsplash/Pexels licenses allow commercial use; real photos of Victorium's own work are best). Update `alt` text in `build.mjs` to match.
+Compress to about 80 KB (hero about 200 KB) with Squoosh or `cwebp -q 78`. Use licensed or owned photos only. Update `alt` text in `build.mjs` to match.

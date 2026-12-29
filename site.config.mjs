@@ -11,5 +11,10 @@ export default {
   formEndpoint: (email) => `https://formsubmit.co/${email}`,
   // Optional: set to your Formspree-style AJAX URL to override formEndpoint completely.
   formEndpointOverride: process.env.FORM_ENDPOINT || '',
+  // Image format used for all site images in /images. Ships as 'svg' illustrations.
+  // After adding real photos named the same (hero.webp, ...), change to 'webp'.
+  imageExt: 'svg',
+  // Social-share image (must be JPG/PNG, 1200x630), e.g. '/images/og.jpg'. Empty = omitted.
+  ogImage: '',
   responseTime: 'We reply within one business day.',
 };
