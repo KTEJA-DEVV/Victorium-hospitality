@@ -35,13 +35,13 @@ export default {
   brands: [
     { name: 'M3 Mayukha Mughal Mandi', type: 'Mughlai & Mandi Restaurant', url: 'https://www.m3mayukhamandi.com/',
       text: 'A restaurant brand serving Mughlai and mandi dishes, built for shared family dining.',
-      image: 'photo-1563379091339-03b21ab4a4f8', logo: '' },
+      image: 'photo-1563379091339-03b21ab4a4f8', logo: '/images/brands/m3-logo.svg' },
     { name: 'Panther The Restro', type: 'Restaurant', url: 'https://panthertherestro.com/',
       text: 'A restaurant brand designed around a strong identity, a dependable menu and consistent service.',
-      image: 'photo-1552566626-52f8b828add9', logo: '' },
+      image: 'photo-1552566626-52f8b828add9', logo: '/images/brands/panther-logo.svg' },
     { name: 'Brewzeen', type: 'Café', url: 'https://brewzeen.com/',
       text: 'A café brand for coffee, quick bites and everyday visits, with a compact, easy-to-run format.',
-      image: 'photo-1501339847302-ac426a4a7cbb', logo: '' },
+      image: 'photo-1501339847302-ac426a4a7cbb', logo: '/images/brands/brewzeen-logo.svg' },
   ],
   // Social-share image (must be JPG/PNG, 1200x630), e.g. '/images/og.jpg'. Empty = omitted.
   ogImage: '',

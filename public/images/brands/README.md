@@ -1,5 +1,8 @@
 # Brand logos and photos
 
+The `*-logo.svg` files currently here are interim text badges (from `node scripts/make-brand-badges.mjs`), not official logos.
+Overwrite each with the official logo using the same file name and no config change is needed.
+
 Put each brand's official files here, then point to them in `site.config.mjs` -> `brands`.
 
 | Brand | Logo (`logo`) | Photo (`image`) |

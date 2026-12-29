@@ -79,3 +79,10 @@ test('franchise page lists all brands with links and enquiry buttons', async () 
     assert.ok(text.includes(`brand=${encodeURIComponent(n)}`), n + ' enquiry');
   }
 });
+
+test('brand logos referenced on franchise page exist', async () => {
+  const { text } = await get('/franchise/');
+  const logos = [...text.matchAll(/class="brand-logo" src="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(logos.length, 3);
+  for (const l of logos) assert.equal((await get(l)).status, 200, l);
+});
