@@ -21,8 +21,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const nav = [['/', 'Home'], ['/services/', 'Services'], ['/franchise/', 'Franchise'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
 // Image slot: gradient fallback shows if the photo file is missing. Add files to public/images/.
-const img = (name, alt, w = 1200, h = 800, eager = false) =>
-  `<img src="/images/${name}.${cfg.imageExt}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`;
+const q = (u, w) => `https://images.unsplash.com/${u}?auto=format&fit=crop&q=70&w=${w}`;
+const img = (name, alt, w = 1200, h = 800, eager = false) => {
+  const local = `/images/${name}.${cfg.imageExt}`, id = cfg.remoteImages[name];
+  const src = id ? q(id, w) : local;
+  const fb = id ? ` onerror="this.onerror=null;this.src='${local}'"` : ` onerror="this.remove()"`;
+  return `<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer"${fb}>`;
+};
 const media = (name, alt) => `<div class="media">${img(name, alt)}</div>`;
 
 const services = [
@@ -62,6 +67,7 @@ const layout = ({ path: p, title, desc, body, ld }) => `<!doctype html>
 <meta property="og:url" content="${cfg.url}${p}">${cfg.ogImage ? `<meta property="og:image" content="${cfg.url}${cfg.ogImage}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1b2d">
+${Object.keys(cfg.remoteImages).length ? '<link rel="preconnect" href="https://images.unsplash.com" crossorigin>' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${CSS}">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}

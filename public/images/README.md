@@ -1,6 +1,6 @@
 # Images
 
-The site ships with generated illustrations (`*.svg`, made by `node scripts/make-art.mjs`) so every slot is filled.
+Photos load live from the Unsplash CDN (see `remoteImages` in `site.config.mjs`). The generated illustrations here (`*.svg`, from `node scripts/make-art.mjs`) are the fallback if a photo fails. To self-host photos instead, set `remoteImages: {}` and:
 To use real photos:
 
 1. Add compressed `.webp` files with the same base names (`hero.webp`, `staffing.webp`, ...).

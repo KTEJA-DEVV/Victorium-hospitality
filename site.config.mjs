@@ -14,6 +14,21 @@ export default {
   // Image format used for all site images in /images. Ships as 'svg' illustrations.
   // After adding real photos named the same (hero.webp, ...), change to 'webp'.
   imageExt: 'svg',
+  // Live photos from the Unsplash CDN (free for commercial use). Value = the path after images.unsplash.com/.
+  // Resized and compressed by the CDN per request. If one fails to load, the local illustration is shown.
+  // To swap a photo: paste a new Unsplash photo path. To use local files only, set this to {}.
+  remoteImages: {
+    hero: 'photo-1566073771259-6a8506099945',
+    'franchise-hero': 'photo-1551882547-ff40c63fe5fa',
+    staffing: 'photo-1521737604893-d14cc237f11d',
+    operations: 'photo-1564501049412-61c2a3083791',
+    restaurant: 'photo-1414235077428-338989a2e8c0',
+    housekeeping: 'photo-1631049307264-da0ec9d70304',
+    'franchise-service': 'photo-1555396273-367ea4eb4db5',
+    approach: 'photo-1517248135467-4c7edcad34c4',
+    franchise: 'photo-1556761175-5973dc0f32e7',
+    about: 'photo-1522071820081-009f0129c71c',
+  },
   // Social-share image (must be JPG/PNG, 1200x630), e.g. '/images/og.jpg'. Empty = omitted.
   ogImage: '',
   responseTime: 'We reply within one business day.',

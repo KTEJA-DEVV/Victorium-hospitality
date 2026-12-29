@@ -63,3 +63,11 @@ test('contact form has required fields and posts to configured endpoint', async 
   assert.equal(r.status, 200);
   assert.match(received.at(-1).body, /Franchise Opportunity/);
 });
+
+test('remote photos have a local fallback and every fallback file exists', async () => {
+  for (const p of ['/', '/services/', '/franchise/', '/about/']) {
+    const { text } = await get(p);
+    for (const m of text.matchAll(/<img src="https:\/\/images\.unsplash\.com[^>]*onerror="this\.onerror=null;this\.src='([^']+)'"/g))
+      assert.equal((await get(m[1])).status, 200, m[1]);
+  }
+});
